@@ -30,7 +30,7 @@
       # editors
       neovim
       jetbrains.idea
-      jetbrains.pycharm-oss
+      jetbrains.pycharm
       zed-editor
 
       # gui apps

@@ -29,7 +29,7 @@
 
       # editors
       neovim
-      jetbrains.idea-oss
+      jetbrains.idea
       jetbrains.pycharm-oss
       zed-editor
 

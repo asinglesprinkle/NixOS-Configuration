@@ -20,6 +20,12 @@
 
       printing.enable = true;
 
+      # Kill the largest process before memory pressure freezes the desktop.
+      earlyoom = {
+        enable = true;
+        enableNotifications = true;
+      };
+
       pipewire = {
         enable = true;
         alsa.enable = true;

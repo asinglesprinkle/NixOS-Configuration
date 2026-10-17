@@ -13,7 +13,14 @@
       bun
       typescript
       typescript-language-server
-      rustup
+      # Rust from nixpkgs, not rustup: rustup's downloaded toolchains get
+      # patchelf'd to a specific glibc store path, which dies on the next
+      # rebuild + GC and leaves every cargo/rustc binary unexecutable.
+      cargo
+      rustc
+      clippy
+      rustfmt
+      rust-analyzer
       gcc
       awscli2
       docker-compose
@@ -34,6 +41,7 @@
       zed-editor
 
       # gui apps
+      kdePackages.kdenlive
       qsynth
       vesktop
       protonmail-desktop
@@ -44,8 +52,14 @@
       lutris
 
       # cli enhancements
+      sox # audio recording; required by Claude Code voice mode
       lsd
       bat
+
+      # terminal recording
+      asciinema
+      asciinema-agg # .cast -> GIF
+      svg-term # .cast -> animated SVG
     ];
   };
 }

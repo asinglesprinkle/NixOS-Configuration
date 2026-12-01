@@ -4,7 +4,6 @@
       wget
       vim
       brightnessctl
-      nautilus
       loupe # image viewer; fits-to-window, HiDPI-aware, Wayland-native
       # Default terminal (Mod+Return in niri); unfree.
       # waylandSupport=true adds the wayland lib to runtimeDependencies and wraps

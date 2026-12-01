@@ -20,6 +20,7 @@
       self.nixosModules.desktop
       self.nixosModules.home
       self.nixosModules.niri
+      self.nixosModules.luciole
       self.nixosModules.ai
       self.nixosModules.virtualisation
     ];

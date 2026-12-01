@@ -138,7 +138,7 @@
           # modules/nixos/packages.nix); reference the system profile path since
           # it's unfree and not in the niri wrapper's perSystem pkgs.
           "Mod+Return".spawn-sh = "/run/current-system/sw/bin/warp-terminal";
-          "Mod+E".spawn-sh = lib.getExe pkgs.nautilus;
+          "Mod+E".spawn-sh = lib.getExe self'.packages.myLuciole;
           "Mod+Q".close-window = _: {};
           "Mod+F".maximize-column = _: {};
           "Mod+G".fullscreen-window = _: {};

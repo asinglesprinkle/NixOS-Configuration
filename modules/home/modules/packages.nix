@@ -21,6 +21,8 @@
       clippy
       rustfmt
       rust-analyzer
+      go
+      tectonic # LaTeX engine; career-ops latex CV modes prefer it over pdflatex
       gcc
       awscli2
       docker-compose
@@ -45,7 +47,7 @@
       qsynth
       vesktop
       protonmail-desktop
-      libreoffice-fresh
+      libreoffice
       mpv
       obsidian
       umu-launcher

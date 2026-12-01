@@ -15,6 +15,13 @@
     # binary cache (see nix.nix substituters), forcing a local compile.
     noctalia.url = "github:noctalia-dev/noctalia";
 
+    # Luciole (Noctalia's file manager). Ships no binary cache, so follow our
+    # nixpkgs to avoid evaluating a second nixpkgs copy.
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";

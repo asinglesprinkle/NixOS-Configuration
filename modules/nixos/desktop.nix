@@ -15,7 +15,7 @@
       passwordlessSyncUsers = [ "cole" ];
 
       settings = {
-        session.default = "niri";
+        session.default = "umbriel"; # niri stays as a fallback session
         user.default = "cole";
 
         # Pin the prompt to the laptop panel: it is always present, docked or not.
@@ -40,7 +40,7 @@
     };
 
     # The nixpkgs module leaves XDG_DATA_DIRS unset. Point it at the generated
-    # session list so the picker finds niri.desktop, as the upstream flake does.
+    # session list so the picker finds umbriel.desktop and niri.desktop, as the upstream flake does.
     services.greetd.settings.default_session.command =
       "${lib.getExe' pkgs.coreutils "env"} "
       + "XDG_DATA_DIRS=${config.services.displayManager.sessionData.desktops}/share "

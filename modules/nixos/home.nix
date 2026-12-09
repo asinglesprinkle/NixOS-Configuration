@@ -13,6 +13,7 @@
           self.homeModules.librewolf
           self.homeModules.theme
           self.homeModules.noctalia
+          self.homeModules.umbriel
           self.homeModules.warp
         ];
 

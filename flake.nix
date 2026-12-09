@@ -22,6 +22,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Umbriel (Noctalia's compositor). The cachix branch points at the latest
+    # commit CI cached. Do NOT follow nixpkgs, or the binary cache misses.
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
+
     home-manager = {
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";

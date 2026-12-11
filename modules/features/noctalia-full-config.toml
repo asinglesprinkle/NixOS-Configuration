@@ -1,13 +1,19 @@
 [accessibility]
+font_scale = 1.0
 high_contrast = false
 ui_scale = 1.1000000238418579
 
 [audio]
+colorize_icons = false
+enable_notification_sounds = true
 enable_overdrive = false
+enable_power_sounds = true
+enable_screenshot_sounds = true
 enable_sounds = false
-notification_sound = ""
+enable_volume_sounds = true
+sound_theme = "freedesktop"
 sound_volume = 0.5
-volume_change_sound = ""
+spectrum_frame_rate = 60
 
 [backdrop]
 blur_intensity = 0.5
@@ -19,16 +25,20 @@ order = [ "main" ]
 
     [bar.main]
     auto_hide = false
+    auto_hide_delay_ms = 0
+    auto_hide_reserve_space = false
     background_opacity = 0.60000002384185791
-    border = "outline"
+    border = "outline_variant"
     border_width = 0.0
     capsule = false
-    capsule_fill = "surface_variant"
+    capsule_border_width = 1.0
+    capsule_fill = "surface_container"
     capsule_group = []
     capsule_opacity = 1.0
     capsule_padding = 6.0
     capsule_thickness = 0.75999999046325684
     center = [ "media" ]
+    compositor_blur = true
     concave_edge_corners = true
     contact_shadow = false
     enabled = true
@@ -43,6 +53,7 @@ order = [ "main" ]
         "control-center",
         "session"
     ]
+    font_scale = 1.0
     font_weight = 500
     hover_highlight = true
     layer = "top"
@@ -61,39 +72,63 @@ order = [ "main" ]
     scale = 1.0
     shadow = true
     show_on_workspace_switch = true
+    show_tooltip = true
     smart_auto_hide = false
     start = [ "launcher", "workspaces", "clock" ]
     thickness = 40
     widget_spacing = 6
 
         [bar.main.dead_zone]
-        command = ""
-        middle_command = ""
-        right_command = ""
-        scroll_down_command = ""
-        scroll_up_command = ""
+        click_through = false
 
 [battery]
 warning_threshold = 10
 
+[bluetooth]
+connect_when_enabled = false
+connection_notifications = false
+
 [brightness]
 enable_ddcutil = false
+enable_scheduled_brightness = false
 ignore_mmids = []
 minimum_brightness = 0.0
+scheduled_day_brightness = 1.0
+scheduled_night_brightness = 0.5
 sync_all_monitors = false
 
 [calendar]
+dedupe_events = false
+dedupe_ignore_patterns = []
 enabled = false
+event_date_format = "%A %e %B"
+event_time_format = "%H:%M"
 refresh_minutes = 15
+
+    [calendar.reminders]
+    all_day_digest_time = "09:00"
+    default_lead_minutes = 10
+    enabled = true
+    use_event_reminders = true
 
 [control_center]
 hidden_tabs = []
+show_avatar_border = true
+show_session_button = true
+show_shortcut_labels = true
 sidebar = "compact"
 sidebar_section = "compact"
 width = 700
 
     [control_center.calendar]
+    hide_past_events = false
+    past_events_threshold_minutes = 30
     show_events_card = true
+    show_events_location = false
+    show_week_numbers = false
+
+    [control_center.media]
+    show_visualizer = true
 
     [[control_center.shortcuts]]
     type = "wifi"
@@ -130,6 +165,8 @@ widget_order = [ "desktop-widget-0000000000000001", "desktop-widget-000000000000
     cy = 185.10000610351562
     enabled = true
     output = "eDP-1"
+    placement_height = 960.0
+    placement_width = 1536.0
     rotation = 0.0
     type = "weather"
 
@@ -144,6 +181,8 @@ widget_order = [ "desktop-widget-0000000000000001", "desktop-widget-000000000000
     cy = 480.0
     enabled = true
     output = "eDP-1"
+    placement_height = 960.0
+    placement_width = 1536.0
     rotation = 0.0
     type = "fancy_audio_visualizer"
 
@@ -152,12 +191,14 @@ widget_order = [ "desktop-widget-0000000000000001", "desktop-widget-000000000000
         visualization_mode = "all"
 
     [desktop_widgets.widget.desktop-widget-0000000000000003]
-    box_height = 0.0
-    box_width = 0.0
-    cx = 1362.0
-    cy = 145.70001220703125
+    box_height = 80.0
+    box_width = 240.0
+    cx = 1342.0
+    cy = 149.20001220703125
     enabled = true
     output = "eDP-1"
+    placement_height = 960.0
+    placement_width = 1536.0
     rotation = 0.0
     type = "clock"
 
@@ -170,12 +211,17 @@ active_monitor_only = false
 active_opacity = 1.0
 active_scale = 1.0
 auto_hide = false
+auto_hide_reveal_delay_ms = 250
 background_opacity = 0.87999999523162842
-border = "outline"
+border = "outline_variant"
 border_width = 0.0
+colorize_icons = false
+compositor_blur = true
 concave_edge_corners = true
 cross_axis_padding = 8
 enabled = false
+icon_saturation = 1.0
+icon_shadow = false
 icon_size = 48
 inactive_opacity = 0.85000002384185791
 inactive_scale = 0.85000002384185791
@@ -184,12 +230,12 @@ launcher_custom_image = ""
 launcher_custom_image_colorize = false
 launcher_icon = "grid-dots"
 launcher_position = "none"
+layer = "top"
 magnification = true
 magnification_scale = 1.4500000476837158
 main_axis_padding = 16
 margin_edge = 0
 margin_ends = 0
-monitors = []
 pinned = []
 position = "bottom"
 radius = 16
@@ -225,6 +271,7 @@ wifi_disabled = []
 wifi_enabled = []
 
 [hot_corners]
+delay_ms = 0
 enabled = false
 
     [hot_corners.bottom_left]
@@ -251,6 +298,7 @@ pre_action_fade_seconds = 2.0
     action = "lock"
     command = ""
     enabled = true
+    locked_timeout = 0.0
     resume_command = ""
     timeout = 600.0
 
@@ -258,14 +306,21 @@ pre_action_fade_seconds = 2.0
     action = "screen_off"
     command = ""
     enabled = true
+    locked_timeout = 0.0
     resume_command = ""
     timeout = 660.0
 
 [keybinds]
 cancel = [ "Escape" ]
+category_next = [ "Ctrl+Tab" ]
+category_previous = [ "Ctrl+Shift+ISO_Left_Tab" ]
+copy = [ "Ctrl+c" ]
+delete = [ "Delete" ]
 down = [ "Down" ]
 left = [ "Left" ]
 right = [ "Right" ]
+save = [ "Ctrl+s" ]
+select_all = [ "Ctrl+a" ]
 tab_next = [ "Tab" ]
 tab_previous = [ "Shift+ISO_Left_Tab" ]
 up = [ "Up" ]
@@ -282,10 +337,17 @@ sunset = ""
 allow_empty_password = false
 blur_intensity = 0.5
 blurred_desktop = false
+dnd = false
+edge_smoothness = 0.30000001192092896
 enabled = true
 fingerprint = true
+grace_period_seconds = 0
+lock_before_suspend = true
 monitors = []
+tint_color = "surface"
 tint_intensity = 0.30000001192092896
+transition = [ "fade", "wipe", "disc", "stripes", "zoom", "honeycomb", "vortex", "pixel", "diamond", "golden", "melt", "crt" ]
+transition_duration = 1500.0
 wallpaper = ""
 
 [lockscreen_widgets]
@@ -299,48 +361,62 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@eDP-1" ]
     visible = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
-    box_height = 70.0
-    box_width = 400.0
+    box_height = 196.0
+    box_width = 720.0
     cx = 960.0
     cy = 961.0
     enabled = true
     output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
     rotation = 0.0
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
         input_opacity = 1.0
         input_radius = 6.0
+        layout = "regular"
         show_caps_lock = true
         show_keyboard_layout = true
         show_login_button = true
-        show_password_hint = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
-    box_height = 70.0
-    box_width = 400.0
+    box_height = 196.0
+    box_width = 720.0
     cx = 768.0
     cy = 841.0
     enabled = true
     output = "eDP-1"
+    placement_height = 960.0
+    placement_width = 1536.0
     rotation = 0.0
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
         input_opacity = 1.0
         input_radius = 6.0
+        layout = "regular"
         show_caps_lock = true
         show_keyboard_layout = true
         show_login_button = true
-        show_password_hint = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
 
 [nightlight]
 enabled = false
@@ -351,20 +427,36 @@ temperature_night = 4000
 [notification]
 background_opacity = 0.97000002861022949
 border = true
+border_color = "outline_variant"
+border_width = 1.0
 collapse_on_dismiss = true
+colorize_icons = false
 enable_daemon = true
+follow_focused_output = false
+group_by_app = true
+history_retention_hours = 0
+keep_dismissed_in_history = true
 layer = "top"
+max_visible = 0
 monitors = []
+newest_on_edge = false
 offset_x = 20
 offset_y = 8
 position = "bottom_left"
 scale = 1.0
 show_actions = true
 show_app_name = true
+show_progress_bar = true
+width = 360
 
 [osd]
 background_opacity = 0.97000002861022949
 border = true
+border_color = "outline_variant"
+border_width = 1.0
+enabled = true
+follow_focused_output = false
+hide_delay_ms = 1400
 monitors = []
 offset_x = 20
 offset_y = 8
@@ -377,11 +469,13 @@ scale = 1.0
     bluetooth = true
     brightness = true
     caffeine = true
+    custom = true
     dnd = true
     keyboard_backlight = true
     keyboard_layout = true
     lock_keys = true
     media = true
+    media_volume = true
     nightlight = true
     power_profile = true
     privacy = true
@@ -393,7 +487,7 @@ scale = 1.0
 [plugin_settings]
 
 [plugins]
-auto_update = true
+auto_update = "all"
 enabled = []
 
     [[plugins.source]]
@@ -409,63 +503,102 @@ enabled = []
     name = "community"
 
 [shell]
-app_icon_colorize = false
 avatar_path = "/etc/nixos/face/tree.jpg"
 button_borders = true
+card_borders = true
+circular_avatar = true
 clipboard_auto_paste = "auto"
 clipboard_confirm_clear_history = true
 clipboard_enabled = true
 clipboard_history_max_entries = 100
 clipboard_image_action_command = ""
+clipboard_keep_from_closed_apps = true
 corner_radius_scale = 1.0
 date_format = "%A, %x"
 disable_mipmaps = false
 external_ip_enabled = false
 font_family = "sans-serif"
+input_borders = true
 launch_apps_as_systemd_services = false
 launch_apps_custom_command = ""
-middle_click_opens_widget_settings = true
+niri_overview_close_on_launch_enabled = false
 niri_overview_type_to_launch_enabled = false
 offline_mode = false
-password_style = "default"
+password_style = "random"
 polkit_agent = false
+polkit_colorize_icons = false
+popup_borders = true
+popup_shadows = true
+readline_shortcuts = false
+screen_time_colorize_icons = false
 screen_time_enabled = false
+settings_expand_all_groups = false
 settings_show_advanced = true
+settings_window_translucent = false
 setup_wizard_enabled = true
 shared_gl_context = true
+show_close_buttons = true
 show_location = true
 telemetry_enabled = false
 time_format = "{:%H:%M}"
+umbriel_audio_provider_enabled = false
+umbriel_overview_close_on_launch_enabled = false
+umbriel_overview_type_to_launch_enabled = false
 
     [shell.animation]
     enabled = true
     speed = 1.0
 
     [shell.greeter_sync]
-    auto_sync = false
+    auto_sync = true
+
+    [shell.keyboard_layout]
 
     [shell.launcher]
     app_grid = false
+    auto_paste = "auto"
     categories = true
+    category_icons_only = false
+    colorize_icons = false
     compact = false
+    default_view = "recent"
+    fetch_exchange_rates = true
+    ignore_mouse = false
+    layout = "full"
+    pinned = []
     provider_prefix = "/"
+    search_position = "bottom"
+    show_app_actions = false
+    show_app_origin_indicator = true
     show_icons = true
+    show_navigation_labels = true
+    show_session_button = true
+    show_settings_button = true
     sort_by_usage = true
+    track_usage = true
+    width = 760
 
         [shell.launcher.dmenu]
+
+        [shell.launcher.panels]
+        ignored = [ "polkit", "setup-wizard", "test", "launcher" ]
 
     [shell.mpris]
     blacklist = []
 
     [shell.panel]
+    border_color = "outline_variant"
+    border_width = 1.0
     borders = true
     clipboard_placement = "floating"
     clipboard_position = "center"
     control_center_placement = "attached"
     control_center_position = "auto"
+    floating_layer = "overlay"
     floating_offset = 8
     launcher_placement = "floating"
     launcher_position = "center"
+    list_item_background = false
     open_near_click_clipboard = false
     open_near_click_control_center = false
     open_near_click_launcher = false
@@ -479,6 +612,7 @@ time_format = "{:%H:%M}"
     transparency_mode = "glass"
     wallpaper_placement = "attached"
     wallpaper_position = "auto"
+    wallpaper_show_names = true
 
     [shell.privacy]
     cam_filter_regex = ""
@@ -490,18 +624,34 @@ time_format = "{:%H:%M}"
     size = 32
 
     [shell.screenshot]
+    annotate = false
+    append_mode_suffix = true
+    close_on_copy = true
+    close_on_save = true
     confirm_region = false
+    copy_on_close = false
     copy_to_clipboard = true
     directory = ""
     filename_pattern = ""
+    format = "png"
     freeze_screen = true
     pipe_command = ""
     pipe_to_command = false
+    quality = 90
+    region_border_width = 2.0
+    region_dim_opacity = 0.64999997615814209
+    region_modifier = "none"
+    remember_last_region = false
     save_to_file = true
+    show_cursor = false
+    show_region_dimensions = true
+    show_region_hint = true
+    skip_annotate_on_copy_save = false
 
     [shell.session]
     grid = false
     grid_columns = 3
+    show_shortcuts = true
 
         [shell.session.power]
 
@@ -512,6 +662,7 @@ time_format = "{:%H:%M}"
         enabled = true
         glyph = ""
         label = ""
+        lockscreen_shortcut = ""
         shortcut = "1"
         variant = "default"
 
@@ -522,6 +673,7 @@ time_format = "{:%H:%M}"
         enabled = true
         glyph = ""
         label = ""
+        lockscreen_shortcut = ""
         shortcut = "2"
         variant = "default"
 
@@ -532,6 +684,7 @@ time_format = "{:%H:%M}"
         enabled = true
         glyph = ""
         label = ""
+        lockscreen_shortcut = ""
         shortcut = "3"
         variant = "default"
 
@@ -542,6 +695,7 @@ time_format = "{:%H:%M}"
         enabled = true
         glyph = ""
         label = ""
+        lockscreen_shortcut = ""
         shortcut = "4"
         variant = "default"
 
@@ -552,6 +706,7 @@ time_format = "{:%H:%M}"
         enabled = true
         glyph = ""
         label = ""
+        lockscreen_shortcut = ""
         shortcut = "5"
         variant = "destructive"
 
@@ -559,16 +714,38 @@ time_format = "{:%H:%M}"
     alpha = 0.55000001192092896
     direction = "down"
 
+    [shell.window_switcher]
+    colorize_icons = false
+    current_workspace_only = false
+    mru = false
+    show_all_outputs = true
+    show_app_icon = true
+    show_caption = true
+    show_count = true
+    style = "carousel"
+
+[storage]
+key_file = ""
+key_source = "secret-service"
+
 [system.monitor]
+cpu_freq_activity_threshold = 2.5
+cpu_freq_critical_threshold = 4.5
 cpu_poll_seconds = 2.0
 cpu_temp_activity_threshold = 60.0
 cpu_temp_critical_threshold = 85.0
 cpu_temp_sensor_path = ""
 cpu_usage_activity_threshold = 50.0
 cpu_usage_critical_threshold = 90.0
-disk_pct_activity_threshold = 80.0
-disk_pct_critical_threshold = 95.0
+disk_free_activity_threshold = 80.0
+disk_free_critical_threshold = 95.0
+disk_free_pct_activity_threshold = 80.0
+disk_free_pct_critical_threshold = 95.0
 disk_poll_seconds = 10.0
+disk_used_activity_threshold = 80.0
+disk_used_critical_threshold = 95.0
+disk_used_pct_activity_threshold = 80.0
+disk_used_pct_critical_threshold = 95.0
 enabled = true
 gpu_poll_seconds = 0.0
 gpu_temp_activity_threshold = 60.0
@@ -594,11 +771,14 @@ community_palette = "Oxocarbon"
 custom_palette = ""
 mode = "dark"
 pure_black_dark = false
+shell_mode = "follow"
 source = "wallpaper"
+sync_color_scheme = true
+terminal_colors = "palette"
 wallpaper_scheme = "m3-fruit-salad"
 
     [theme.templates]
-    builtin_ids = []
+    builtin_ids = [ "umbriel" ]
     community_ids = []
     enable_builtin_templates = true
     enable_community_templates = true
@@ -612,14 +792,16 @@ enabled = true
 fill_color = ""
 fill_mode = "crop"
 per_monitor_directories = false
-transition = [ "fade", "wipe", "disc", "stripes", "zoom", "honeycomb" ]
+sync_transitions = true
+transition = [ "crt", "diamond", "disc", "fade", "golden", "honeycomb", "melt", "pixel", "stripes", "vortex", "wipe", "zoom" ]
 transition_duration = 1500.0
 transition_on_startup = false
 
     [wallpaper.automation]
     enabled = true
-    interval_seconds = 300
+    interval_seconds = 900
     order = "random"
+    pause_on_fullscreen = false
     recursive = true
 
 [weather]
@@ -629,6 +811,7 @@ refresh_minutes = 30
 unit = "celsius"
 
 [widget.active_window]
+colorize_icons = false
 icon_size = 14.0
 max_length = 260.0
 min_length = 80.0
@@ -648,7 +831,6 @@ device = "input"
 type = "volume"
 
 [widget.keyboard_layout]
-cycle_command = ""
 hide_when_single_layout = false
 type = "keyboard_layout"
 
@@ -684,8 +866,21 @@ stat = "ram_used"
 type = "sysmon"
 
 [widget.spacer]
+interactive = false
 type = "spacer"
+
+[widget.taskbar]
+colorize_icons = false
+type = "taskbar"
 
 [widget.temp]
 stat = "cpu_temp"
 type = "sysmon"
+
+[widget.tray]
+colorize_icons = false
+type = "tray"
+
+[widget.workspaces]
+colorize_icons = false
+type = "workspaces"

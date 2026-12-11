@@ -20,7 +20,10 @@
       self.nixosModules.desktop
       self.nixosModules.home
       self.nixosModules.niri
+      self.nixosModules.umbriel
+      self.nixosModules.luciole
       self.nixosModules.ai
+      self.nixosModules.virtualisation
     ];
 
     # This value determines the NixOS release from which the default

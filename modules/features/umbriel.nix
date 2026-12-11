@@ -83,7 +83,7 @@
         };
 
         layout = {
-          mode = "scrolling";
+          mode = "dwindle";
           gap = 10;
         };
 
@@ -93,6 +93,13 @@
           prefer_no_csd = true;
           border_width = 4;
           corner_radius = 15;
+        };
+
+        # Off by default in Umbriel; the packaged example config enables it.
+        hot_corners.top_left = {
+          enabled = true;
+          delay_ms = 500;
+          action = "overview-open";
         };
 
         window_rule = [
@@ -134,23 +141,24 @@
           "Mod+F" = { action = "window-toggle-maximize"; repeat = false; };
           "Mod+G" = { action = "window-toggle-fullscreen"; repeat = false; };
           "Mod+Shift+F" = { action = "window-toggle-floating"; repeat = false; };
-          "Mod+C" = "column-center";
 
           "Mod+H" = "window-focus-left";
           "Mod+L" = "window-focus-right";
           "Mod+K" = "window-focus-up";
           "Mod+J" = "window-focus-down";
 
-          "Mod+Shift+H" = "column-move-left";
-          "Mod+Shift+L" = "column-move-right";
+          "Mod+Shift+H" = "window-swap-left";
+          "Mod+Shift+L" = "window-swap-right";
+          "Mod+Shift+K" = "window-swap-up";
+          "Mod+Shift+J" = "window-swap-down";
 
           "Mod+Ctrl+K" = "workspace-previous";
           "Mod+Ctrl+J" = "workspace-next";
 
           "Mod+Ctrl+H" = "output-focus-left";
           "Mod+Ctrl+L" = "output-focus-right";
-          "Mod+Ctrl+Shift+H" = "column-move-to-output-left";
-          "Mod+Ctrl+Shift+L" = "column-move-to-output-right";
+          "Mod+Ctrl+Shift+H" = "window-move-to-output-left";
+          "Mod+Ctrl+Shift+L" = "window-move-to-output-right";
           "Mod+Ctrl+Shift+K" = "window-move-to-workspace-previous";
           "Mod+Ctrl+Shift+J" = "window-move-to-workspace-next";
 
